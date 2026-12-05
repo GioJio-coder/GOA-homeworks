@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ka">
+
+<head>
+    <meta charset="UTF-8">
+    <title>პროფილის რედაქტირება</title>
+</head>
+
+<body>
+    <h1>პროფილის რედაქტირება</h1>
+
+    {% if messages %}
+    <ul>
+        {% for message in messages %}
+        <li>{{ message }}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+        <fieldset>
+            <legend>მომხმარებლის მონაცემები</legend>
+            {{ u_form.as_p }}
+        </fieldset>
+        <fieldset>
+            <legend>პროფილი</legend>
+            {{ p_form.as_p }}
+        </fieldset>
+        <button type="submit">შენახვა</button>
+    </form>
+</body>
+
+</html>
