@@ -1,0 +1,9 @@
+{% if profile.avatar %}
+<img src="{{ profile.avatar.url }}" alt="Avatar">
+{% endif %}
+
+<form>
+    {% token %}
+    {{ form.as_p }}
+    <button type="submit">ატვირთვა</button>
+</form>
