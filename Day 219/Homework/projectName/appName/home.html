@@ -1,0 +1,7 @@
+<div style="max-width: 480px; margin: 40px auto; font-family: sans-serif;">
+    <h2>გამარჯობა, {{ request.user.username }}!</h2>
+    <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit">გასვლა</button>
+    </form>
+</div>
