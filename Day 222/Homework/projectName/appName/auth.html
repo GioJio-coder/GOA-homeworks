@@ -1,0 +1,9 @@
+{% if messages %}{% for m in messages %}<p style="color:#dc2626">{{ m }}</p>{% endfor %}{% endif %}
+<h2>{% if mode == "register" %}რეგისტრაცია{% else %}შესვლა{% endif %}</h2>
+<form method="post">
+  {% csrf_token %}
+  {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+  {{ form.as_p }}
+  <button>OK</button>
+</form>
+<a href="{% if mode == 'register' %}{% url 'login' %}{% else %}{% url 'register' %}{% endif %}">გადართვა</a>

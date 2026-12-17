@@ -1,0 +1,16 @@
+{% if messages %}{% for m in messages %}<p>{{ m }}</p>{% endfor %}{% endif %}
+<h2>{{ request.user.username }} — დავალებები</h2>
+<form method="post" action="{% url 'logout' %}" style="display:inline">{% csrf_token %}<button>გასვლა</button></form>
+<form method="post">{% csrf_token %}<input name="title" placeholder="ახალი დავალება..."><button>+</button></form>
+<ul>
+    {% for t in tasks %}
+    <li>
+        <form method="post" action="{% url 'toggle_task' t.pk %}" style="display:inline">
+            {% csrf_token %}<button>{% if t.completed %}<s>{{ t.title }}</s>{% else %}{{ t.title }}{% endif %}</button>
+        </form>
+        <form method="post" action="{% url 'delete_task' t.pk %}" style="display:inline">
+            {% csrf_token %}<button>✕</button>
+        </form>
+    </li>
+    {% endfor %}
+</ul>
