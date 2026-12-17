@@ -1,0 +1,10 @@
+body { font-family: sans-serif; background: #f1f5f9; display: flex; justify-content: center; padding-top: 40px; }
+.box { width: 420px; background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,.08); }
+form { display: flex; gap: 8px; }
+input { flex: 1; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; }
+button { padding: 8px 12px; border: 0; border-radius: 6px; background: #2563eb; color: #fff; cursor: pointer; }
+ul { list-style: none; padding: 0; margin-top: 16px; }
+li { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px; border-bottom: 1px solid #e2e8f0; }
+li span { flex: 1; cursor: pointer; }
+.done { text-decoration: line-through; color: #94a3b8; }
+li button { padding: 4px 8px; font-size: 13px; }
