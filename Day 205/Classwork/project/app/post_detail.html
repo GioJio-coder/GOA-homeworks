@@ -1,0 +1,20 @@
+<hr>
+<h3>კომენტარები ({{ post.comments.count }})</h3>
+
+<!-- არსებული კომენტარები -->
+{% for comment in post.comments.all %}
+    <p><strong>{{ comment.author }}</strong>: {{ comment.text }}</p>
+{% empty %}
+    <p>ჯერ კომენტარები არ არის.</p>
+{% endfor %}
+
+<!-- დამატების ფორმა -->
+{% if user.is_authenticated %}
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">დაკომენტარება</button>
+    </form>
+{% else %}
+    <p>კომენტარის დასატოვებლად გაიარეთ ავტორიზაცია.</p>
+{% endif %}
