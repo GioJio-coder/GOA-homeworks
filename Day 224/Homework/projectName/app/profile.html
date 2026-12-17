@@ -1,0 +1,4 @@
+{% if messages %}{% for m in messages %}<p>{{ m }}</p>{% endfor %}{% endif %}
+<h2>პროფილი</h2>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button>შენახვა</button></form>
+<p><a href="{% url 'home' %}">← დავალებებზე დაბრუნება</a></p>
