@@ -1,0 +1,12 @@
+<style>
+    .box { max-width: 360px; margin: 40px auto; font-family: sans-serif; }
+    p { margin-bottom: 10px; }
+    input { width: 100%; padding: 8px; box-sizing: border-box; }
+    button { width: 100%; padding: 8px; background: #2563eb; color: #fff; border: 0; cursor: pointer; }
+</style>
+
+<div class="box">
+    <h2>შესვლა</h2>
+    <form method="post">{% csrf_token %}{{ form.as_p }}<button>შესვლა</button></form>
+    <p><a href="{% url 'register' %}">არ გაქვთ ანგარიში? რეგისტრაცია</a></p>
+</div>
