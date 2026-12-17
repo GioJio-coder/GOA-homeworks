@@ -1,0 +1,77 @@
+<style>
+    .box {
+        max-width: 460px;
+        margin: 40px auto;
+        font-family: sans-serif;
+    }
+
+    .row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+    }
+
+    form.add {
+        display: flex;
+        gap: 6px;
+        margin: 16px 0;
+    }
+
+    form.add input {
+        flex: 1;
+        padding: 8px;
+    }
+
+    ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    li {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 8px 0;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    .done {
+        text-decoration: line-through;
+        color: #94a3b8;
+    }
+
+    button {
+        padding: 6px 10px;
+        cursor: pointer;
+    }
+</style>
+
+<div class="box">
+    <div class="row">
+        <h2>{{ request.user.username }} — დავალებები</h2>
+        <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button>გასვლა</button></form>
+    </div>
+
+    <form class="add" method="post">
+        {% csrf_token %}
+        <input name="title" placeholder="ახალი დავალება..." required>
+        <button>დამატება</button>
+    </form>
+
+    <ul>
+        {% for task in tasks %}
+        <li>
+            <a href="{% url 'toggle_task' task.pk %}" class="{% if task.completed %}done{% endif %}">
+                {{ task.title }}
+            </a>
+            <form method="post" action="{% url 'delete_task' task.pk %}">
+                {% csrf_token %}
+                <button>✕</button>
+            </form>
+        </li>
+        {% empty %}
+        <li>ჯერ დავალებები არ გაქვთ.</li>
+        {% endfor %}
+    </ul>
+</div>

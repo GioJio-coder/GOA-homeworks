@@ -1,0 +1,12 @@
+<h2>{{ request.user.username }} — დავალებები</h2>
+<form method="post">{% csrf_token %}<input name="title" required><button>+</button></form>
+<ul>
+    {% for t in tasks %}
+    <li>
+        <a href="{% url 'toggle_task' t.pk %}">{% if t.completed %}<s>{{ t.title }}</s>{% else %}{{ t.title }}{% endif
+            %}</a>
+        <form method="post" action="{% url 'delete_task' t.pk %}" style="display:inline">{% csrf_token
+            %}<button>✕</button></form>
+    </li>
+    {% endfor %}
+</ul>
