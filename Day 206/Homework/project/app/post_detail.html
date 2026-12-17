@@ -1,0 +1,21 @@
+<style>
+    .c-box { max-width: 550px; margin: 20px auto; font-family: sans-serif; }
+    .c-item { background: #f4f4f5; padding: 8px 12px; border-radius: 6px; margin-bottom: 6px; }
+    .c-item small { float: right; color: #71717a; }
+    textarea { width: 100%; height: 60px; padding: 8px; border-radius: 6px; border: 1px solid #d4d4d8; box-sizing: border-box; }
+    button { margin-top: 6px; padding: 6px 14px; background: #2563eb; color: #fff; border: 0; border-radius: 6px; cursor: pointer; }
+</style>
+
+<div class="c-box">
+    <h4>კომენტარები ({{ post.comments.count }})</h4>
+    {% for c in post.comments.all %}
+        <div class="c-item"><small>{{ c.created_at|date:"d M, H:i" }}</small><b>{{ c.author }}</b><p style="margin:4px 0 0">{{ c.text }}</p></div>
+    {% empty %}
+        <p>კომენტარები არ არის.</p>
+    {% endfor %}
+    {% if user.is_authenticated %}
+        <form method="post">{% csrf_token %}{{ form.text }}<button>დამატება</button></form>
+    {% else %}
+        <p>შედით ანგარიშში დასაკომენტარებლად.</p>
+    {% endif %}
+</div>
