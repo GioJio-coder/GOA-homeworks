@@ -1,0 +1,3 @@
+<h2>{% if mode == 'register' %}რეგისტრაცია{% else %}შესვლა{% endif %}</h2>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button>OK</button></form>
+<a href="{% if mode == 'register' %}{% url 'login' %}{% else %}{% url 'register' %}{% endif %}">გადართვა</a>

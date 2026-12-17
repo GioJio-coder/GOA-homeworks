@@ -1,0 +1,2 @@
+<h2>გამარჯობა, {{ request.user.username }}!</h2>
+<form method="post" action="{% url 'logout' %}">{% csrf_token %}<button>გასვლა</button></form>
