@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ka">
+
+<head>
+    <meta charset="UTF-8">
+    <title>GOA • Courses</title>
+    <link rel="stylesheet" href="courses.css">
+    <link rel="icon" href="logo.png" type="image">
+</head>
+
+<body>
+    <header class="navbar">
+        <a href="index.html" class="brand">GOA<span>Academy</span></a>
+        <nav>
+            <a href="index.html">Main</a>
+            <a href="courses.html">Courses</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <!-- კურსების სია -->
+    <section class="section">
+        <h2>სასწავლო მიმართულებები</h2>
+        <div class="grid courses-grid">
+            <div class="card">
+                <h3>Web დეველოპმენტი</h3>
+                <p>HTML, CSS და JavaScript პრაქტიკული პროექტებით.</p>
+                <button class="btn info-btn" data-info="ვებგვერდების აწყობა  ონლაინ გაკვეთილებით">დეტალურად</button>
+            </div>
+            <div class="card">
+                <h3>Python & ალგორითმები</h3>
+                <p>პროგრამირების საფუძვლები, ლოგიკა და მუშაობა.</p>
+                <button class="btn info-btn"
+                    data-info="Python, დამწყებიდან პრაქტიკულ პროექტებამდე">დეტალურად</button>
+            </div>
+            <div class="card">
+                <h3>Git & GitHub</h3>
+                <p>პროექტების მართვა და პორტფოლიოს შექმნა.</p>
+                <button class="btn info-btn"
+                    data-info="Git, უფასო ვიდეოები ხელმისაწვდომია YouTube-ზე.">დეტალურად</button>
+            </div>
+        </div>
+        <p id="courseStatus"></p>
+    </section>
+
+    <footer><p>&copy; GOA • ყველა უფლება დაცულია</p></footer>
+    <script src="script.js"></script>
+    <script src="courses.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,4 @@
+@import url("style.css"); /* საერთო სტილის მიბმა */
+
+.courses-grid .card { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+#courseStatus { margin-top: 24px; color: var(--green); font-weight: bold; min-height: 24px; }
